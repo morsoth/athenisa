@@ -21,7 +21,7 @@ loop:
     BLE loop                ; loop while R2 <= limit
 
 LDI R5, result
-LOAD R1, 0[R5]              ; save result into memory
+STORE R1, 0[R5]             ; save result into memory
 
 CMPI R1, expected_result
 BEQ equal                   ; branch if R1 == expected_result

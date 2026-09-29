@@ -21,6 +21,7 @@ A32 is the 32-bit base architecture of the AthenISA family. This page provides a
 | [`F`](extensions/F/00_overview.md) | Floating-point | - |
 | [`V`](extensions/V/00_overview.md) | Vector operations | - |
 | [`B`](extensions/B/00_overview.md) | Bit manipulation | - |
+| [`P`](extensions/P/00_overview.md) | System permissions | - |
 
 An extension only defines the state, instructions, formats, and encodings added to the A32 base architecture. Extension documents are stored under [`extensions/`](extensions/).
 

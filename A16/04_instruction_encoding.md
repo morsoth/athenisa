@@ -1,6 +1,4 @@
-# A16 Instruction Encoding
-
-A16 uses a five-bit primary opcode. The `R` format also provides a two-bit `func` field in bits `1:0` so one opcode can group related register operations.
+# A16 Instruction encoding
 
 | Instruction | `opcode` | `func` | Instruction format |
 | --- | --- | --- | --- |

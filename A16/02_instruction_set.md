@@ -1,4 +1,4 @@
-# A16 Instruction Set
+# A16 Instruction set
 
 This chapter defines the architectural behavior of every real A16 instruction. Assembly-only pseudo-instructions are defined separately in the [A16 assembly reference](../asm/A16.md#pseudo-instructions).
 
@@ -44,7 +44,7 @@ LIH rd, imm8                // rd[15:8] <- imm8
 ```
 
 > [!NOTE]
-> To successfully load a 16-bit immediate into a register it is mandatory to use `LI` first and then `LIH`.
+> `LI` and `LIH` can be combined to construct any 16-bit immediate. First, use `LI` to load bits `7:0` of the value; then, use `LIH` to load bits `15:8` while preserving the lower 8 bits. The instructions must be executed in this order.
 
 ## Arithmetic instructions
 
@@ -112,13 +112,13 @@ CMP rs1, rs2                // rs1 - rs2
 
 ### CMPI
 
-`CMPI` compares a register with a signed 8-bit immediate. The immediate is sign-extended to 16 bits and the arithmetic result is not written to the register file.
+`CMPI` compares a register with a signed 8-bit immediate. The result is not written to the register file.
 
 ```text
 CMPI rs, imm8               // rs - sext(imm8)
 ```
 
-The valid immediate range is `-128` to `+127`. `CMPI` generates flags exactly like `CMP`. Signed branches (`BLT` and `BGE`) and unsigned branches (`BLTU` and `BGEU`) interpret those flags differently; a separate unsigned-immediate comparison instruction is therefore not required.
+The valid immediate range is `-128` to `+127`. `CMPI` generates flags exactly like `CMP`.
 
 | Flag | Value |
 | --- | --- |
@@ -344,14 +344,14 @@ JMP imm11                   // PC <- PC + 2 + (sext(imm11) << 1)
 
 ### JMPR
 
-`JMPR` transfers execution to the instruction byte address stored in a register.
+`JMPR` transfers execution to the instruction address stored in a register.
 
 ```text
 JMPR rs                     // PC <- rs
 ```
 
 > [!WARNING]
-> Absolute targets used by `JMPR` and `CALLR` must be multiples of two so they point to valid A16 instruction boundaries.
+> Absolute targets used by `JMPR` and `CALLR` must be multiples of two so they point to valid A16 instructions.
 
 ### BEQ
 
@@ -408,7 +408,7 @@ BGEU imm11                  // if C = 1
 ```
 
 > [!NOTE]
-> `BGT`, `BLE`, `BGTU`, and `BLEU` are not provided because their conditions can be expressed by reversing the operands of `CMP`. For example, `CMP R2, R1` followed by `BLT` tests whether `R1 > R2`, while the same comparison followed by `BGE` tests whether `R1 <= R2`. `BLTU` and `BGEU` provide the equivalent unsigned cases.
+> `BGT`, `BLE`, `BGTU`, and `BLEU` are not provided because their conditions can be expressed by reversing the operands of `CMP`. For example, `CMP R2, R1` followed by `BLT` tests whether `R1 > R2`.
 
 ## Stack instructions
 
@@ -424,7 +424,7 @@ CALL imm11                  // SP <- SP - 2
 
 ### CALLR
 
-`CALLR` stores the sequential return address on the stack and transfers execution to the instruction byte address stored in a register. The target is read before `SP` is modified.
+`CALLR` stores the sequential return address on the stack and transfers execution to the instruction address stored in a register. The target is read before `SP` is modified.
 
 ```text
 CALLR rs                    // SP <- SP - 2
@@ -434,7 +434,7 @@ CALLR rs                    // SP <- SP - 2
 
 ### RET
 
-`RET` restores the program counter from the stack and then removes that entry.
+`RET` restores the program counter from the top stack word and then removes that entry.
 
 ```text
 RET                         // PC <- MEM[SP]
@@ -459,9 +459,7 @@ POP rd                      // rd <- MEM[SP]
                             // SP <- SP + 2
 ```
 
-The register operand of `PUSH` or `POP` must be one of `R0` through `R6`. The encodings for `PUSH SP` and `POP SP` are illegal because these instructions already modify `SP` implicitly.
-
-Software must initialize `SP` and keep every stack access within its assigned memory region. AthenISA does not detect an empty stack, stack underflow, or stack overflow.
+The register operand of `PUSH` or `POP` must be one of `R0` through `R6`. The encodings for `PUSH SP` and `POP SP` are illegal because these instructions already modify `SP` implicitly. Software must initialize `SP` and keep every stack access within its assigned memory region.
 
 ## Memory instructions
 

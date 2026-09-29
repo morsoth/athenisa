@@ -1,8 +1,8 @@
-# A32 Instruction Formats
+# A32 Instruction formats
 
 All A32 instructions are 32 bits wide. Bits are numbered from 31, the most significant bit, to 0, the least significant bit. The primary `opcode` always occupies bits `31:26`.
 
-A format only defines the position and width of each encoded field. The definition of an instruction specifies how its register and immediate fields are used. Fields named `reserved` and any register or immediate bits not used by the selected instruction must be zero. An extension may assign a meaning to bits reserved by the base architecture.
+A format only defines the position and width of each encoded field. The definition of an instruction specifies how its register and immediate fields are used. Fields named `reserved` and any register or immediate bits not used by the selected instruction must be zero.
 
 ## No operand (N)
 
@@ -30,8 +30,6 @@ Used by instructions whose operands are all registers.
 | `reserved` | `10:2` | Reserved bits |
 | `func` | `1:0` | Secondary operation selector |
 
-For three-register operations, including `SLL`, `SRL`, and `SRA`, all register fields are used as named. `MOV` and `NOT` use `rd` and `rs1`. `CMP` uses `rs1` and `rs2`, and does not use `rd`. `JMPR`, `CALLR`, and `PUSH` use `rs1`; `POP` uses `rd`.
-
 ## Register-immediate (RI)
 
 Used by `LI`, `LIH`, and `CMPI`.
@@ -43,8 +41,6 @@ Used by `LI`, `LIH`, and `CMPI`.
 | `opcode` | `31:26` | Primary opcode |
 | `rd` | `25:21` | Register field |
 | `imm21` | `20:0` | Immediate field |
-
-`LI` and `LIH` use `rd` as a destination. `LI` uses the complete `imm21` field. `LIH` stores its `imm16` value in bits `15:0`, while bits `20:16` are unused. `CMPI` uses the register field as a source, interprets the complete `imm21` field as signed, and does not write a register.
 
 ## Register-register-immediate (RRI)
 
@@ -59,8 +55,6 @@ Used by arithmetic-immediate, logic-immediate, immediate shift, load, and store 
 | `rs` | `20:16` | Source or base-register field |
 | `imm16` | `15:0` | Immediate field |
 
-Arithmetic, logic, immediate shift, and load instructions use `rd` as the destination and `rs` as a source or base register. Store instructions use `rd` as the value source and `rs` as the base register. `SLLI`, `SRLI`, and `SRAI` store `imm5` in bits `4:0`; bits `15:5` are unused. Other instructions define whether `imm16` is a numeric operand or memory offset and how it is extended.
-
 ## Immediate (I)
 
 Used by `JMP`, `CALL`, and conditional branches.
@@ -71,7 +65,5 @@ Used by `JMP`, `CALL`, and conditional branches.
 | --- | --- | --- |
 | `opcode` | `31:26` | Primary opcode |
 | `imm26` | `25:0` | Immediate field |
-
-Control-flow instructions interpret `imm26` as a signed offset measured in instructions.
 
 `opcode` and `func` assignments are listed in [04_instruction_encoding.md](04_instruction_encoding.md). The interpretation of every immediate field is defined in [02_instruction_set.md](02_instruction_set.md).

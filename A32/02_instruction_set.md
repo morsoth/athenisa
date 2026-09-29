@@ -1,4 +1,4 @@
-# A32 Instruction Set
+# A32 Instruction set
 
 This chapter defines the architectural behavior of every real A32 instruction. Assembly-only pseudo-instructions will be defined separately in the [A32 assembly reference](../asm/A32.md).
 
@@ -28,7 +28,7 @@ MOV rd, rs                  // rd <- rs
 
 ### LI
 
-`LI` loads a zero-extended 21-bit immediate into the destination register. Its valid range is `0` to `2,097,151`.
+`LI` loads a zero-extended 21-bit immediate into the destination register. Its valid range is `0` to `2.097.151`.
 
 ```text
 LI rd, imm21                // rd <- zext(imm21)
@@ -42,13 +42,14 @@ LI rd, imm21                // rd <- zext(imm21)
 LIH rd, imm16               // rd[31:16] <- imm16
 ```
 
-`LI` can load any unsigned 21-bit value directly. `LI` followed by `LIH` can construct any 32-bit value because `LIH` replaces the high 16 bits while preserving the low 16 bits loaded by `LI`.
+> [!NOTE]
+> `LI` and `LIH` can be combined to construct any 32-bit immediate. First, use `LI` to load bits `15:0` of the value; then, use `LIH` to load bits `31:16` while preserving the lower 16 bits. The instructions must be executed in this order.
 
 ## Arithmetic instructions
 
 ### ADD
 
-`ADD` adds two source registers and writes the low 32 bits of the result to the destination register.
+`ADD` adds two source registers and writes the result to the destination register.
 
 ```text
 ADD rd, rs1, rs2            // rd <- rs1 + rs2
@@ -63,7 +64,7 @@ ADD rd, rs1, rs2            // rd <- rs1 + rs2
 
 ### SUB
 
-`SUB` subtracts the second source register from the first and writes the low 32 bits of the result to the destination register.
+`SUB` subtracts the second source register from the first and writes the result to the destination register.
 
 ```text
 SUB rd, rs1, rs2            // rd <- rs1 - rs2
@@ -78,13 +79,13 @@ SUB rd, rs1, rs2            // rd <- rs1 - rs2
 
 ### ADDI
 
-`ADDI` adds a sign-extended 16-bit immediate to a source register and writes the result to a separate destination register.
+`ADDI` adds a sign-extended 16-bit immediate to a source register and writes the result to a the destination register.
 
 ```text
 ADDI rd, rs, imm16          // rd <- rs + sext(imm16)
 ```
 
-The valid immediate range is `-32,768` to `+32,767`. A negative immediate performs subtraction .
+The valid immediate range is `-32.768` to `+32.767`. A negative immediate performs subtraction .
 
 | Flag | Value |
 | --- | --- |
@@ -110,13 +111,13 @@ CMP rs1, rs2                // rs1 - rs2
 
 ### CMPI
 
-`CMPI` compares a register with a signed 21-bit immediate. The immediate is sign-extended to 32 bits and the result is not written to the register file.
+`CMPI` compares a register with a signed 21-bit immediate. The result is not written to the register file.
 
 ```text
 CMPI rs, imm21              // rs - sext(imm21)
 ```
 
-The valid immediate range is `-1,048,576` to `+1,048,575`. `CMPI` generates flags exactly like `CMP`. Signed branches (`BLT` and `BGE`) and unsigned branches (`BLTU` and `BGEU`) interpret those flags differently; a separate unsigned-immediate comparison instruction is therefore not required.
+The valid immediate range is `-1.048.576` to `+1.048.575`. `CMPI` generates flags exactly like `CMP`.
 
 | Flag | Value |
 | --- | --- |
@@ -349,7 +350,7 @@ JMPR rs                     // PC <- rs
 ```
 
 > [!WARNING]
-> Absolute targets used by `JMPR` and `CALLR` must be multiples of four so they point to valid A32 instruction boundaries.
+> Absolute targets used by `JMPR` and `CALLR` must be multiples of four so they point to valid A32 instruction.
 
 ### BEQ
 
@@ -406,7 +407,7 @@ BGEU imm26                  // if C = 1
 ```
 
 > [!NOTE]
-> `BGT`, `BLE`, `BGTU`, and `BLEU` are not provided because their conditions can be expressed by reversing the operands of `CMP`.
+> `BGT`, `BLE`, `BGTU`, and `BLEU` are not provided because their conditions can be expressed by reversing the operands of `CMP`. For example, `CMP R2, R1` followed by `BLT` tests whether `R1 > R2`.
 
 ## Stack instructions
 

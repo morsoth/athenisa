@@ -1,4 +1,4 @@
-# A16 Memory and Addressing
+# A16 Memory and addressing
 
 A16 uses one unified, byte-addressable memory space for instructions, data, and the stack.
 
@@ -11,7 +11,7 @@ A16 uses one unified, byte-addressable memory space for instructions, data, and 
 | Data word size | 2 bytes |
 | Byte order | Little-endian |
 
-Every architectural address identifies one byte. This includes addresses held in `PC`, `SP`, and general-purpose registers, as well as labels and other address symbols. Memory-access immediates are also measured in bytes. Relative control-flow immediates are the exception: they count fixed-width instructions and are converted to byte displacements before being added to `PC`.
+Every architectural memory address identifies one byte. This includes addresses held in `PC`, `SP`, and general-purpose registers, as well as labels and other address symbols. Memory-access immediates are also measured in bytes. Relative control-flow immediates are the exception: they count fixed-width instructions and are converted to byte displacements before being added to `PC`.
 
 Instructions and data share the same addresses, so the base architecture does not prevent a store from modifying memory that contains instructions. A platform may add access permissions, but they are outside the A16 base specification.
 
@@ -63,7 +63,7 @@ The register value must be divisible by two.
 PC = PC + 2 + (sext(imm11) << 1)
 ```
 
-The encoded range is `-1024` to `+1023` instructions, equivalent to byte displacements from `-2048` to `+2046`. The calculation uses 16-bit wrapping arithmetic.
+The encoded range is `-1.024` to `+1.023` instructions, equivalent to byte displacements from `-2.048` to `+2.046`. The calculation uses 16-bit wrapping arithmetic.
 
 > [!WARNING]
 > An `imm11` value of `-1` targets the control-flow instruction itself because `PC + 2 + (-1 << 1) = PC`. `JMP -1` therefore repeats indefinitely. A taken conditional branch with the same value also repeats while its condition remains satisfied.
@@ -77,7 +77,7 @@ Software chooses the initial value and valid memory region of each stack. After 
 `CALL` and `CALLR` decrement `SP` by two before storing the return address:
 
 ```text
-SP        = SP - 2
+SP      = SP - 2
 MEM[SP] = PC + 2
 ```
 
@@ -93,7 +93,7 @@ Each `CALL` or `CALLR` creates its own return-address entry and `RET` consumes t
 `PUSH` and `POP` use the same convention:
 
 ```text
-SP        = SP - 2          // PUSH
+SP      = SP - 2          // PUSH
 MEM[SP] = rs
 
 rd = MEM[SP]                // POP
@@ -106,13 +106,9 @@ Stack entries are untyped. Software must balance values placed above a return ad
 
 The A16 architecture does not assign fixed addresses to code, data, or stacks. A platform, linker, or loader chooses their placement within the unified address space while respecting instruction and word alignment.
 
-The reference assembler currently places code at address `0x0000` and data after the complete code region at the next two-byte-aligned address. This is a bare-metal tool convention described in the [assembly syntax](../asm/syntax.md#sections), not an architectural memory-map requirement. The complete loaded image must fit in the 64 KiB address space.
-
 ## Byte order and serialized programs
 
 A16 uses little-endian byte order. For a 16-bit word beginning at address `A`, address `A` contains bits `7:0` and address `A + 1` contains bits `15:8`. `LDB` can observe each byte independently, and `STB` changes only the selected byte.
-
-When the assembler generates a raw binary image, it serializes each 16-bit instruction or data word from its least significant byte to its most significant byte. Text hexadecimal representations contain complete words and therefore have no byte-order ambiguity.
 
 ## Timing and physical memory
 

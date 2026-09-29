@@ -18,7 +18,7 @@ A16 is the 16-bit base architecture of the AthenISA family. This page provides a
 | Extension | Name | Instructions |
 | --- | --- | --- |
 | [`M`](extensions/M/00_overview.md) | Integer multiplication and division | - |
-| [`F`](extensions/F/00_overview.md) | Floating-point | - |
+| [`B`](extensions/B/00_overview.md) | Bit manipulation | - |
 
 An extension only defines the state, instructions, formats, and encodings added to the A16 base architecture. Extension documents are stored under [`extensions/`](extensions/).
 

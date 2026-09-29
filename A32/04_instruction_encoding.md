@@ -1,6 +1,4 @@
-# A32 Instruction Encoding
-
-A32 uses a six-bit primary opcode. The `R` format also provides a two-bit `func` field in bits `1:0` so one opcode can group related register operations. Every base A32 opcode is formed by prefixing the corresponding five-bit A16 opcode with `0`; assigned `func` values are identical in both bases.
+# A32 Instruction encoding
 
 | Instruction | `opcode` | `func` | Instruction format |
 | --- | --- | --- | --- |

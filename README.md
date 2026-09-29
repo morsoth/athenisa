@@ -17,8 +17,8 @@ This repository is the source of truth for the programmer-visible architecture, 
 
 | Architecture | Word width | Extensions |
 | --- | --- | --- |
-| [A16](A16/README.md) | 16 bits | `M`, `B` |
-| [A32](A32/README.md) | 32 bits | `M`, `F`, `V`, `B`, `P` |
+| [A16](A16/README.md) | 16 bits | [`M`](A16/extensions/M/00_overview.md), [`B`](A16/extensions/B/00_overview.md) |
+| [A32](A32/README.md) | 32 bits | [`M`](A32/extensions/M/00_overview.md), [`F`](A32/extensions/F/00_overview.md), [`V`](A32/extensions/V/00_overview.md), [`B`](A32/extensions/B/00_overview.md), [`P`](A32/extensions/P/00_overview.md) |
 
 ## Documentation
 
