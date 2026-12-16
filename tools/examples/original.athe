@@ -5,7 +5,7 @@ expected_result: limit * (limit + 1) / 2
 
 .data
 
-result[1] -1
+.word result[1] -1
 
 .code
 
@@ -17,11 +17,11 @@ loop:
     ADD R1, R1, R2
     INC R2
 
-    CMP R2, R3
-    BLE loop                ; loop while R2 <= limit
+    CMP R3, R2
+    BGE loop                ; loop while R2 <= limit
 
 LDI R5, result
-STORE R1, 0[R5]             ; save result into memory
+STW [R5], R1               ; save result into memory
 
 CMPI R1, expected_result
 BEQ equal                   ; branch if R1 == expected_result

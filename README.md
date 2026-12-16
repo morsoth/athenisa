@@ -48,11 +48,16 @@ vscode/                 Visual Studio Code language support
 
 ## Command-line tools
 
-From the `tools/` workspace, assemble a source program and disassemble the resulting hexadecimal image with:
+From the `tools/` workspace, assemble the example program with:
 
-```sh
-cargo run -p athenisa-asm -- examples/original.athe -o target/program
-cargo run -p athenisa-dis -- target/program.hex
+```
+cargo run -p athenisa-asm -- --arch a16 examples/original.athe -o target/program
+```
+
+The resulting image contains both code and data. A hexadecimal image containing only code can be disassembled with:
+
+```
+cargo run -p athenisa-dis -- target/code-only.hex
 ```
 
 See the [tools guide](tools/README.md) for installation and the individual tool guides for their complete command-line interfaces.

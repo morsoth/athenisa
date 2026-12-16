@@ -38,4 +38,4 @@ An extension only defines the state, instructions, formats, and encodings added 
 | Stack and calls | [`CALL`](02_instruction_set.md#call), [`CALLR`](02_instruction_set.md#callr), [`RET`](02_instruction_set.md#ret), [`PUSH`](02_instruction_set.md#push), [`POP`](02_instruction_set.md#pop) | |
 | Memory | [`LDW`](02_instruction_set.md#ldw), [`STW`](02_instruction_set.md#stw), [`LDB`](02_instruction_set.md#ldb), [`STB`](02_instruction_set.md#stb) | |
 
-Pseudo-instructions will be listed separately in the [A32 assembly reference](../asm/A32.md).
+Pseudo-instructions are listed separately in the [A32 assembly reference](../asm/A32.md).

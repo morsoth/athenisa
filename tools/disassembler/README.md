@@ -10,13 +10,13 @@ Installation with Cargo and prebuilt release packages is documented in the share
 
 Disassemble a raw binary to standard output:
 
-```sh
+```
 athenisa-dis program.bin
 ```
 
 Write assembly generated from a hexadecimal image to a file:
 
-```sh
+```
 athenisa-dis program.hex -o program.athe
 ```
 
@@ -28,7 +28,7 @@ athenisa-dis <input> [-o <output>]
 
 When running through Cargo from `tools/`, select the disassembler package and place its arguments after `--`:
 
-```sh
+```
 cargo run -p athenisa-dis -- <input> [-o <output>]
 ```
 
@@ -46,7 +46,7 @@ The input extension selects the file format and is case-insensitive. The output 
 | `-h`, `--help` | Show command-line help |
 | `-V`, `--version` | Show the installed disassembler version |
 
-```sh
+```
 athenisa-dis --help
 athenisa-dis --version
 ```
@@ -61,7 +61,7 @@ The file contains headerless instruction words serialized with the width and byt
 
 Each non-empty line contains one complete hexadecimal instruction word using the width of the selected architecture. Addresses, headers, comments, and multiple words on one line are not accepted.
 
-Both formats are compatible with the corresponding outputs of `athenisa-asm`.
+Both formats are compatible with the corresponding outputs of `athenisa-asm`. However, the formats do not record the boundary between code and data. The disassembler treats every input word as an instruction, so an assembler image containing a data region must be limited to its code portion before it is disassembled.
 
 ## Generated assembly
 

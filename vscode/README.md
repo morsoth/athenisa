@@ -24,7 +24,7 @@ To install a downloaded `.vsix` package, open the Extensions view, select `Insta
 
 Launch a separate Visual Studio Code window with the local extension enabled:
 
-```sh
+```
 code --extensionDevelopmentPath=/path/to/athenisa/vscode /path/to/program.athe
 ```
 
@@ -32,7 +32,7 @@ code --extensionDevelopmentPath=/path/to/athenisa/vscode /path/to/program.athe
 
 Node.js and npm are only required to package or publish the extension. From the `vscode` directory, run:
 
-```sh
+```
 npx @vscode/vsce package
 ```
 

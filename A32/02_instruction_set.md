@@ -1,6 +1,6 @@
 # A32 Instruction set
 
-This chapter defines the architectural behavior of every real A32 instruction. Assembly-only pseudo-instructions will be defined separately in the [A32 assembly reference](../asm/A32.md).
+This chapter defines the architectural behavior of every real A32 instruction. Assembly-only pseudo-instructions are defined separately in the [A32 assembly reference](../asm/A32.md#pseudo-instructions).
 
 In the instruction notation, `rd` denotes a destination register, `rs`, `rs1`, and `rs2` denote source registers, and `rb` denotes a base-address register. An `imm` operand is an immediate value, and its numeric suffix gives the number of meaningful bits for that instruction. Each instruction defines how the value is encoded and interpreted. Detailed bit layouts are defined in [03_instruction_formats.md](03_instruction_formats.md).
 
