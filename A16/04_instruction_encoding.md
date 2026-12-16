@@ -44,3 +44,32 @@
 | `XORI` | `11100` | - | RI |
 | Reserved | `11101` | - | - |
 | Reserved | `1111x` | - | - |
+
+## Register field encoding
+
+The following tables map the semantic operand names used in the instruction set to the physical register fields of each format. `0` means that the field is unused and must be encoded as zero.
+
+### R format
+
+| Instructions | `rd` | `rs1` | `rs2` |
+| --- | :-: | :-: | :-: |
+| `MOV`, `NOT` | `rd` | `rs` | `0` |
+| `ADD`, `SUB`, `AND`, `OR`, `XOR`, `SLL`, `SRL`, `SRA` | `rd` | `rs1` | `rs2` |
+| `CMP` | `0` | `rs1` | `rs2` |
+| `JMPR`, `CALLR`, `PUSH` | `0` | `rs` | `0` |
+| `POP` | `rd` | `0` | `0` |
+
+### RI format
+
+| Instructions | `rd` |
+| --- | :-: |
+| `LI`, `LIH`, `ADDI`, `ANDI`, `ORI`, `XORI` | `rd` |
+| `CMPI` | `rs` |
+
+### RRI format
+
+| Instructions | `rd` | `rs` |
+| --- | :-: | :-: |
+| `SLLI`, `SRLI`, `SRAI` | `rd` | `rs` |
+| `LDW`, `LDB` | `rd` | `rb` |
+| `STW`, `STB` | `rs` | `rb` |

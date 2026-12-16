@@ -153,6 +153,8 @@ limit_1: 15
 
 Names such as `1loop`, `bad-name`, and `bad$name` are invalid.
 
+Register names and instruction mnemonics are reserved and cannot be used as labels or constants.
+
 ### Labels
 
 A name followed by `:` with no value defines a label. Its value is the byte address of the next emitted instruction:

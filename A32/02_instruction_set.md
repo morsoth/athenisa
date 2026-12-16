@@ -4,7 +4,7 @@ This chapter defines the architectural behavior of every real A32 instruction. A
 
 In the instruction notation, `rd` denotes a destination register, `rs`, `rs1`, and `rs2` denote source registers, and `rb` denotes a base-address register. An `imm` operand is an immediate value, and its numeric suffix gives the number of meaningful bits for that instruction. Each instruction defines how the value is encoded and interpreted. Detailed bit layouts are defined in [03_instruction_formats.md](03_instruction_formats.md).
 
-By default the `FLAGS` register is unchanged.
+Results written to registers are limited to 32 bits. By default the `FLAGS` register is unchanged.
 
 ## No-operation instructions
 
@@ -79,13 +79,13 @@ SUB rd, rs1, rs2            // rd <- rs1 - rs2
 
 ### ADDI
 
-`ADDI` adds a sign-extended 16-bit immediate to a source register and writes the result to a the destination register.
+`ADDI` adds a sign-extended 16-bit immediate to a source register and writes the result to the destination register.
 
 ```text
 ADDI rd, rs, imm16          // rd <- rs + sext(imm16)
 ```
 
-The valid immediate range is `-32.768` to `+32.767`. A negative immediate performs subtraction .
+The valid immediate range is `-32.768` to `+32.767`. A negative immediate performs subtraction.
 
 | Flag | Value |
 | --- | --- |
@@ -350,7 +350,7 @@ JMPR rs                     // PC <- rs
 ```
 
 > [!WARNING]
-> Absolute targets used by `JMPR` and `CALLR` must be multiples of four so they point to valid A32 instruction.
+> Absolute targets used by `JMPR` and `CALLR` must be multiples of four so they point to valid A32 instruction addresses.
 
 ### BEQ
 

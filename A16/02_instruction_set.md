@@ -4,7 +4,7 @@ This chapter defines the architectural behavior of every real A16 instruction. A
 
 In the instruction notation, `rd` denotes a destination register, `rs`, `rs1`, and `rs2` denote source registers, and `rb` denotes a base-address register. An `imm` operand is an immediate value, and its numeric suffix gives the number of meaningful bits for that instruction. Each instruction defines how the value is encoded and interpreted. Detailed bit layouts are defined in [03_instruction_formats.md](03_instruction_formats.md).
 
-By default the `FLAGS` register is unchanged.
+Results written to registers are limited to 16 bits. By default the `FLAGS` register is unchanged.
 
 ## No-operation instructions
 
@@ -351,7 +351,7 @@ JMPR rs                     // PC <- rs
 ```
 
 > [!WARNING]
-> Absolute targets used by `JMPR` and `CALLR` must be multiples of two so they point to valid A16 instructions.
+> Absolute targets used by `JMPR` and `CALLR` must be multiples of two so they point to valid A16 instruction addresses.
 
 ### BEQ
 

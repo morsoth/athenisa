@@ -47,7 +47,7 @@ STB [R5], R0               ; write the low byte of R0 at R5
 
 ### Register targets
 
-`JMPR` and `CALLR` load `PC` from a source register:
+`JMPR` and `CALLR` load `PC` from their source register:
 
 ```text
 PC = rs

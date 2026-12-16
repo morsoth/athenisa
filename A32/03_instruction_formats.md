@@ -2,7 +2,7 @@
 
 All A32 instructions are 32 bits wide. Bits are numbered from 31, the most significant bit, to 0, the least significant bit. The primary `opcode` always occupies bits `31:26`.
 
-A format only defines the position and width of each encoded field. The definition of an instruction specifies how its register and immediate fields are used. Fields named `reserved` and any register or immediate bits not used by the selected instruction must be zero.
+A format only defines the position and width of each encoded field. The definition of an instruction specifies how its register and immediate fields are used. Fields named `reserved` and any register or immediate bits not used by the selected instruction must be zero. An encoding in which any required-zero bit is set is illegal.
 
 ## No operand (N)
 
@@ -42,6 +42,8 @@ Used by `LI`, `LIH`, and `CMPI`.
 | `rd` | `25:21` | Register field |
 | `imm21` | `20:0` | Immediate field |
 
+For `LIH`, `imm21[15:0]` forms the `imm16` operand and `imm21[20:16]` must be zero.
+
 ## Register-register-immediate (RRI)
 
 Used by arithmetic-immediate, logic-immediate, immediate shift, load, and store instructions.
@@ -66,4 +68,4 @@ Used by `JMP`, `CALL`, and conditional branches.
 | `opcode` | `31:26` | Primary opcode |
 | `imm26` | `25:0` | Immediate field |
 
-`opcode` and `func` assignments are listed in [04_instruction_encoding.md](04_instruction_encoding.md). The interpretation of every immediate field is defined in [02_instruction_set.md](02_instruction_set.md).
+`opcode`, `func`, and instruction register-field assignments are listed in [04_instruction_encoding.md](04_instruction_encoding.md). The interpretation of every immediate field is defined in [02_instruction_set.md](02_instruction_set.md).
